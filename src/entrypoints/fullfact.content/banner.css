@@ -1,0 +1,201 @@
+/* Banner: fixed bar at the top of the page (lives in Shadow DOM).
+   Clickable to expand the claims panel. Muted variant shows when
+   no claim text was found on the page. */
+
+.ff-banner {
+  align-items: center;
+  background: #1e1e1e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  display: flex;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  justify-content: space-between;
+  left: 0;
+  line-height: 1.4;
+  padding: 10px 20px;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 2147483647;
+}
+
+.ff-banner:hover {
+  background: #252525;
+}
+
+/* Muted: subdued colours when quote text wasn't found on page */
+
+.ff-banner.ff-banner-muted {
+  background: #2a2a2a;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ff-banner.ff-banner-muted:hover {
+  background: #303030;
+}
+
+/* Banner content: logo + title/author */
+
+.ff-banner-content {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ff-banner-logo {
+  flex-shrink: 0;
+  height: 28px;
+  width: 28px;
+}
+
+.ff-banner-text-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ff-banner-text {
+  color: #00fce8;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-banner-author {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Close button */
+
+.ff-banner-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 0 0 16px;
+  transition: color 0.15s;
+}
+
+.ff-banner-close:hover {
+  color: #fff;
+}
+
+/* Claims panel: slides open below the banner on click.
+   Uses max-height transition for the expand/collapse animation. */
+
+.ff-banner-panel {
+  background: #2e2e2e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  left: 0;
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  position: fixed;
+  right: 0;
+  top: 0;
+  transition: max-height 0.3s ease;
+  z-index: 2147483646;
+}
+
+.ff-banner-panel.ff-banner-panel-open {
+  max-height: 60vh;
+  overflow-y: auto;
+  top: 52px;
+}
+
+/* Responsive grid: 1 column on mobile, 2 on tablet, 3 on desktop.
+   The 1px gap with a tinted background creates divider lines. */
+
+.ff-banner-panel-grid {
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 1px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .ff-banner-panel-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .ff-banner-panel-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Individual claim card in the panel */
+
+.ff-banner-panel-item {
+  background: #2e2e2e;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.ff-banner-panel-item:hover {
+  background: #333;
+}
+
+.ff-banner-panel-label {
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.ff-banner-panel-claim {
+  border-left: 3px solid #00fce8;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 12px;
+  padding-left: 12px;
+}
+
+.ff-banner-panel-verdict {
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+  display: block;
+  flex: 1;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.ff-banner-panel-arrow {
+  color: #00fce8;
+  display: block;
+  font-size: 13px;
+  margin-top: 12px;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.ff-banner-panel-item:hover .ff-banner-panel-arrow {
+  opacity: 1;
+}

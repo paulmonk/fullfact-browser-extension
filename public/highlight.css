@@ -1,0 +1,102 @@
+.ff-highlight {
+  background: rgba(0, 252, 232, 0.15);
+  border-bottom: 2px solid #00fce8;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s;
+}
+
+.ff-highlight:hover {
+  background: rgba(0, 252, 232, 0.3);
+}
+
+.ff-tooltip-card {
+  position: fixed;
+  z-index: 2147483646;
+  width: 380px;
+  max-width: 90vw;
+  background: #1e1e1e;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border-left: 3px solid #00fce8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.ff-tooltip-card.ff-tooltip-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ff-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ff-tooltip-logo {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.ff-tooltip-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #00fce8;
+}
+
+.ff-tooltip-body {
+  padding: 10px 14px;
+}
+
+.ff-tooltip-label {
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 4px;
+}
+
+.ff-tooltip-claim {
+  margin-bottom: 10px;
+}
+
+.ff-tooltip-claim-text {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ff-tooltip-conclusion-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ff-tooltip-footer {
+  padding: 8px 14px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ff-tooltip-author {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 6px;
+}
+
+.ff-tooltip-link {
+  color: #00fce8;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.ff-tooltip-link:hover {
+  text-decoration: underline;
+}

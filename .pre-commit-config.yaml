@@ -1,0 +1,72 @@
+---
+minimum_pre_commit_version: 2.9.0
+
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+
+repos:
+  # Basic config for all filetypes
+  # ======
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        stages: [pre-commit]
+      - id: end-of-file-fixer
+        stages: [pre-commit]
+      - id: check-added-large-files
+        stages: [pre-commit]
+      - id: check-json
+        stages: [pre-commit]
+        exclude: .vscode/
+
+  - repo: https://github.com/sirosen/texthooks
+    rev: 869eecde9a62460e123fa60b83858fac426163e8 # frozen: 0.7.1
+    hooks:
+      - id: fix-smartquotes
+        exclude: fact-checks\.json
+      - id: fix-spaces
+        exclude: fact-checks\.json
+      - id: fix-ligatures
+        exclude: fact-checks\.json
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: 91ab4bf57e58b32adf1a122681f6ebe164d081c8 # frozen: v4.4.0-pre1
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+
+  # Markdown
+  # ======
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: e710d20e4655af46714a97b41810e70493771c24 # frozen: v0.1.51
+    hooks:
+      - id: rumdl-fmt
+
+  # Typescript
+  # ======
+  - repo: local
+    hooks:
+      - id: oxlint
+        name: oxlint
+        language: system
+        entry: pnpm exec oxlint
+        files: '\.tsx?$'
+      - id: oxfmt
+        name: oxfmt
+        language: system
+        entry: pnpm exec oxfmt
+        files: '\.(tsx?|css|mjs)$'
+      - id: wxt-prepare
+        name: wxt prepare
+        language: system
+        entry: pnpm exec wxt prepare
+        files: '\.tsx?$'
+        pass_filenames: false
+      - id: tsc
+        name: tsc
+        language: system
+        entry: pnpm exec tsc --noEmit
+        files: '\.tsx?$'
+        pass_filenames: false
