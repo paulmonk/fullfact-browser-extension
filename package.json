@@ -16,7 +16,7 @@
   "packageManager": "pnpm@10.11.0",
   "devDependencies": {
     "@vitest/coverage-v8": "~4.1.0",
-    "happy-dom": "~20.8.4",
+    "happy-dom": "~20.8.8",
     "oxfmt": "~0.41.0",
     "oxlint": "~1.56.0",
     "typescript": "~5.9.3",
